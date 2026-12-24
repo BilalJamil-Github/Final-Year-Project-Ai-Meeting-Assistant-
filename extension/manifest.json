@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "MeetIntel \u00b7 Meeting audio",
+  "version": "2.1.0",
+  "description": "Record joined Google Meet calls and bookmark decisions, tasks and scope changes locally.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabCapture",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://meet.google.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://localhost/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://meet.google.com/*"
+      ],
+      "js": [
+        "adapter.js",
+        "content.js",
+        "call.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "minimum_chrome_version": "116",
+  "externally_connectable": {
+    "matches": [
+      "https://*/*",
+      "http://localhost/*"
+    ]
+  }
+}

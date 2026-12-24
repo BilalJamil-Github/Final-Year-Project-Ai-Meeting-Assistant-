@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>MeetIntel</title><link rel="stylesheet" href="popup.css"><body>
+<h1>Meeting audio</h1><p>Records sound played by this Google Meet call. Headphones work. Include your own voice below if wanted.</p>
+<label><input style="width:auto" type="checkbox" id="consent"> Participants agreed to recording</label>
+<label><input style="width:auto" type="checkbox" id="own"> Include my voice when unmuted in Meet</label><a href="mic.html" target="_blank">Enable microphone for my voice (once)</a><label>Send finished audio to this MeetIntel website<input id="website" type="url" value="http://localhost:3000"></label><p id="message" role="status"></p><button id="start">Record this meeting</button> <button id="stop">Stop &amp; save</button>
+<section id="markers" hidden><h2>Mark this moment</h2><button>Decision</button> <button>Action item</button> <button>Scope change</button></section>
+<a href="review.html" target="_blank">Review saved meetings →</a><details><summary>Optional transcript workflow</summary><a href="captions.html">Capture captions for the project report</a></details>
+<script src="audio-popup.js"></script></body></html>

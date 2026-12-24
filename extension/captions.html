@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Meeting Intelligence</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <span>◈</span>
+      <div>
+        <strong>Meeting Intelligence</strong
+        ><small>VISIBLE CAPTION CAPTURE</small>
+      </div>
+    </header>
+    <p class="notice">
+      Inform participants before capturing. Only visible captions are collected.
+      No microphone recording.
+    </p>
+    <p id="status" role="status">Ready to pair.</p>
+    <div id="count">0 segments saved</div>
+    <div class="buttons">
+      <button id="start">Start capture</button><button id="stop">Stop</button>
+    </div>
+    <button id="upload">Upload / retry upload</button
+    ><a id="meeting" hidden target="_blank">Open meeting report →</a>
+    <details>
+      <summary>Connection settings</summary>
+      <label>App URL<input id="appUrl" value="http://localhost:3000" /></label
+      ><label>Project ID<input id="projectId" /></label
+      ><label
+        >Pairing token (24 hours)<input id="token" type="password" /></label
+      ><label
+        >Conference resource (optional, for API deduplication)<input
+          id="conference"
+          placeholder="conferenceRecords/RECORD_ID" /></label
+      ><button id="save">Save & authorize app host</button>
+    </details>
+    <button id="clear" class="quiet">Clear saved capture</button>
+    <p class="foot">
+      If captions are not detected, enable captions. If the layout is
+      unsupported, use manual import. Leaving is not the same as ending the
+      entire meeting.
+    </p>
+    <script src="popup.js"></script>
+  </body>
+</html>
